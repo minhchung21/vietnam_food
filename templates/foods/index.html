@@ -1,0 +1,30 @@
+{% extends "foods/base.html" %}
+{% load static %}
+
+{% block title %}ベトナム料理一覧{% endblock %}
+
+{% block content %}
+<h2 class="mb-4">🍴 ベトナム料理一覧</h2>
+<div class="row">
+  {% for food in foods %}
+  <div class="col-md-4 mb-4 d-flex">
+    <div class="card shadow-sm w-100 d-flex flex-column">
+      {% if food.image %}
+        <img src="{{ food.image.url }}" class="card-img-top" alt="{{ food.name }}" style="height:200px; object-fit:cover;">
+      {% else %}
+        <img src="{% static 'foods/default_food.png' %}" class="card-img-top" alt="No image" style="height:200px; object-fit:cover;">
+      {% endif %}
+      <div class="card-body d-flex flex-column">
+        <h5 class="card-title">{{ food.name }}</h5>
+        <p class="card-text text-muted">{{ food.description|truncatewords:20 }}</p>
+        <p class="text-muted mt-auto"><strong>発祥地：</strong>{{ food.origin }}</p>
+        <p class="text-muted"><strong>いいね数：</strong>{{ food.likes }}</p>
+        <a href="{% url 'detail' food.pk %}" class="btn btn-outline-danger btn-sm mt-2">詳細を見る</a>
+      </div>
+    </div>
+  </div>
+  {% empty %}
+  <p>データがありません。</p>
+  {% endfor %}
+</div>
+{% endblock %}

@@ -1,0 +1,9 @@
+{% extends 'foods/base.html' %}
+{% block content %}
+<h2>人気ランキング（いいね順）</h2>
+<ol>
+  {% for food in foods %}
+  <li>{{ food.name }}（いいね：{{ food.likes }}）</li>
+  {% endfor %}
+</ol>
+{% endblock %}
